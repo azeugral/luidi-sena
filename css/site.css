@@ -311,6 +311,9 @@ h2{font-weight:400;letter-spacing:.005em;text-wrap:balance}
 .onde .centro{margin-top:clamp(20px,3vw,32px)}
 @media (max-width:900px){.pr-in{grid-template-columns:1fr;max-width:560px}.pares{grid-template-columns:1fr}}
 @media (max-width:420px){.pr-lista li{grid-template-columns:52px 1fr;column-gap:12px}.pr-lista b{font-size:19px}}
+/* auditoria 11/12: sem palavra sozinha na última linha, filtros com altura de toque no celular */
+p,li,blockquote,dd,figcaption{text-wrap:pretty}
+@media (max-width:760px){.filtros button{min-height:44px}}
 /* ===== hero: parede de troféus (placas de premiação em madeira com plaqueta de latão) ===== */
 .hero{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:520px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:stretch;align-content:stretch;justify-content:stretch;overflow:hidden;
   padding:calc(70px + 2.6vh) var(--g) 3.4vh;row-gap:2.6vh;background:transparent;
@@ -384,9 +387,16 @@ h2{font-weight:400;letter-spacing:.005em;text-wrap:balance}
   .hero .bts .bt{width:100%}
 }
 @media (max-height:560px) and (orientation:landscape){
-  .hero{padding:62px var(--g) 12px;row-gap:8px;min-height:0;--pw:min(calc(var(--ph,calc(100svh - 430px))/1.47),30vw)}
-  .h-chapeu,.h-frase{display:none}
-  .h-nome{font-size:clamp(32px,5vw,52px)}
+  /* celular deitado: nome e botões à esquerda, a placa do centro à direita, as duas centradas na sua metade */
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:var(--g);row-gap:14px;
+    padding:62px var(--g) 12px;min-height:0;--pw:min(calc(var(--ph,calc(100svh - 80px))/1.47),40vw)}
+  .h-topo{grid-column:1;grid-row:2;align-self:end}.h-base{grid-column:1;grid-row:3;align-self:start}
+  .parede{grid-column:2;grid-row:1/-1}
+  .p-e,.p-d{display:none}
+  .h-frase{display:none}
+  .h-nome{font-size:clamp(34px,6vw,56px)}
+  .hero .bts{flex-direction:row;width:auto}
+  .hero .bts .bt{width:auto}
 }
 @media (prefers-reduced-motion:reduce){
   .placa,.pl-foto img{transition:none}
