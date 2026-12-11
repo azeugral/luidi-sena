@@ -312,10 +312,13 @@ h2{font-weight:400;letter-spacing:.005em;text-wrap:balance}
 @media (max-width:900px){.pr-in{grid-template-columns:1fr;max-width:560px}.pares{grid-template-columns:1fr}}
 @media (max-width:420px){.pr-lista li{grid-template-columns:52px 1fr;column-gap:12px}.pr-lista b{font-size:19px}}
 /* ===== hero: parede de troféus (placas de premiação em madeira com plaqueta de latão) ===== */
-.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
-  padding:84px var(--g) 28px;gap:clamp(12px,2.2vh,26px);background:transparent;
-  --pw:min(calc((100svh - 400px)/1.46),27vw,430px)}
+.hero{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:520px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:stretch;align-content:stretch;justify-content:stretch;overflow:hidden;
+  padding:calc(70px + 2.6vh) var(--g) 3.4vh;row-gap:2.6vh;background:transparent;
+  /* a placa do centro cabe sempre na altura livre da parede (--ph vem do hero.js) */
+  --pw:min(calc(var(--ph,calc(100svh - 430px))/1.47),27vw,560px)}
 .hero::after{display:none}
+.hero>.sr{position:absolute}
+.h-topo{grid-row:1}.parede{grid-row:2}.h-base{grid-row:3}
 .h-luz{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 46% 62% at 50% 44%,rgba(201,162,74,.15),rgba(201,162,74,.04) 55%,transparent 75%),
              linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 70%,rgba(0,0,0,.35))}
@@ -325,7 +328,7 @@ h2{font-weight:400;letter-spacing:.005em;text-wrap:balance}
 .h-nome{margin:0;font:600 clamp(52px,5.6vw,108px)/.92 var(--serif);white-space:nowrap;color:var(--osso)}
 
 /* a parede: placa do centro e as duas laterais, menores e na sombra */
-.parede{display:flex;align-items:center;justify-content:center;gap:clamp(22px,3.4vw,60px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.parede{width:100%;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(22px,3.4vw,60px);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .placa{--w:var(--pw);position:relative;flex:none;margin:0;width:var(--w);padding:calc(var(--w)*.065) calc(var(--w)*.065) calc(var(--w)*.06);
   background:linear-gradient(160deg,rgba(255,226,180,.10),transparent 38%,rgba(0,0,0,.28)),url(../img/madeira.webp) center/cover;
   border-radius:3px;
@@ -366,20 +369,22 @@ h2{font-weight:400;letter-spacing:.005em;text-wrap:balance}
 .hero.pronto .h-base{opacity:1;transform:none;transition-delay:.8s}
 .parede:focus-visible{outline:2px solid var(--verm);outline-offset:12px}
 
-@media (max-width:1100px){.hero{--pw:min(calc((100svh - 400px)/1.46),34vw,400px)}}
+@media (max-width:1100px){.hero{--pw:min(calc(var(--ph,calc(100svh - 430px))/1.47),30vw,400px)}}
+/* tablet em pé: placa do centro maior, laterais aparecendo nas bordas (como no celular) */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){.hero{padding-left:0;padding-right:0;--pw:min(calc(var(--ph,calc(100svh - 430px))/1.47),52vw,440px)}.h-base,.h-topo{padding:0 var(--g)}}
 /* celular: a placa do centro grande, as laterais aparecendo nas bordas */
 @media (max-width:700px){
-  .hero{padding:76px 0 26px;gap:14px;--pw:min(70vw,calc((100svh - 405px)/1.46),320px)}
+  .hero{padding:calc(64px + 2vh) 0 3vh;row-gap:2vh;--pw:min(70vw,calc(var(--ph,calc(100svh - 430px))/1.47),330px)}
   .h-chapeu{font-size:11px;gap:10px}.h-chapeu span+span::before{margin-right:10px}
   .h-nome{font-size:clamp(50px,15vw,78px)}
-  .parede{gap:16px;margin:4px 0}
+  .parede{gap:16px}
   .p-e,.p-d{--w:calc(var(--pw)*.8)}
   .h-base{padding:0 var(--g);width:100%}
   .hero .bts{flex-direction:column;width:min(100%,360px)}
   .hero .bts .bt{width:100%}
 }
 @media (max-height:560px) and (orientation:landscape){
-  .hero{padding:64px var(--g) 14px;gap:8px;--pw:calc((100svh - 200px)/1.46)}
+  .hero{padding:62px var(--g) 12px;row-gap:8px;min-height:0;--pw:min(calc(var(--ph,calc(100svh - 430px))/1.47),30vw)}
   .h-chapeu,.h-frase{display:none}
   .h-nome{font-size:clamp(32px,5vw,52px)}
 }
